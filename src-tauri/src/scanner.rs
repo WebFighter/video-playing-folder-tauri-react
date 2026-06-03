@@ -10,6 +10,13 @@ pub fn is_video_file(path: &Path) -> bool {
         .unwrap_or(false)
 }
 
+/// Convert a relative path to use forward slashes for consistency
+fn to_forward_slash(path: &std::ffi::OsStr) -> String {
+    path.to_str()
+        .unwrap_or("")
+        .replace('\\', "/")
+}
+
 pub fn scan_video_tree(folder_path: &str) -> Vec<VideoTreeNode> {
     let root = Path::new(folder_path);
     if !root.exists() || !root.is_dir() {
@@ -42,12 +49,9 @@ fn build_tree(current: &Path, root: &Path) -> Vec<VideoTreeNode> {
         if path.is_dir() {
             let children = build_tree(&path, root);
             if !children.is_empty() {
-                let relative = path
-                    .strip_prefix(root)
-                    .unwrap_or(&path)
-                    .to_str()
-                    .unwrap_or("")
-                    .to_string();
+                let relative = path.strip_prefix(root)
+                    .map(|p| to_forward_slash(p.as_os_str()))
+                    .unwrap_or_default();
                 nodes.push(VideoTreeNode {
                     name,
                     path: relative,
@@ -56,12 +60,9 @@ fn build_tree(current: &Path, root: &Path) -> Vec<VideoTreeNode> {
                 });
             }
         } else if is_video_file(&path) {
-            let relative = path
-                .strip_prefix(root)
-                .unwrap_or(&path)
-                .to_str()
-                .unwrap_or("")
-                .to_string();
+            let relative = path.strip_prefix(root)
+                .map(|p| to_forward_slash(p.as_os_str()))
+                .unwrap_or_default();
             nodes.push(VideoTreeNode {
                 name,
                 path: relative,

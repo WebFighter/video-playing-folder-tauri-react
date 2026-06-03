@@ -59,7 +59,6 @@ export default function VideoPlayer({
     if (!video || !filePath) return;
 
     video.src = videoUrl;
-    video.load();
 
     const handleLoaded = () => {
       if (initialPosition > 0 && video.duration > 0) {

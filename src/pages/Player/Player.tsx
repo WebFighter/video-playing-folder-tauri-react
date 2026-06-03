@@ -153,7 +153,7 @@ export default function Player() {
   }, []);
 
   const currentVideoPath = currentVideo
-    ? `${folderPath}\\${currentVideo}`
+    ? `${folderPath}/${currentVideo}`.replace(/\\/g, "/")
     : "";
   const currentProgress = currentVideo ? progressMap[currentVideo] : null;
   const currentBookmarks = courseBookmarks
