@@ -67,13 +67,17 @@ export default function VideoPlayer({
       const now = Date.now();
       if (now - lastSaveRef.current > 2000) {
         lastSaveRef.current = now;
-        onProgress(video.currentTime, video.duration);
+        if (isFinite(video.duration) && isFinite(video.currentTime)) {
+          onProgress(video.currentTime, video.duration);
+        }
       }
     };
 
     const handleEnded = () => {
       setPlaying(false);
-      onProgress(video.duration, video.duration);
+      if (isFinite(video.duration)) {
+        onProgress(video.duration, video.duration);
+      }
       onEnded();
     };
 
