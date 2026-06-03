@@ -40,12 +40,12 @@ export default function Notes() {
 
   return (
     <div className="h-full flex flex-col overflow-hidden">
-      <div className="flex gap-1.5 px-4 py-3 border-b border-[var(--color-surface0)] flex-wrap shrink-0">
+      <div className="flex gap-1.5 px-4 py-3 border-b border-[var(--glass-border-nav)] flex-wrap shrink-0">
         <button
           className={`px-3.5 py-1 rounded-2xl text-xs transition-[background,color] duration-[var(--transition-fast)] ${
             filter === "all"
-              ? "bg-[var(--color-accent)] text-[var(--color-base)] hover:bg-[var(--color-accent-hover)]"
-              : "bg-[var(--color-surface0)] text-[var(--color-text)] hover:bg-[var(--color-surface1)]"
+              ? "bg-[var(--glass-btn-bg)] text-[var(--color-accent)] border border-[var(--glass-border)]"
+              : "bg-[var(--glass-bg)] text-[var(--color-text)] border border-transparent hover:border-[var(--glass-border)]"
           }`}
           onClick={() => setFilter("all")}
         >
@@ -56,8 +56,8 @@ export default function Notes() {
             key={id}
             className={`px-3.5 py-1 rounded-2xl text-xs transition-[background,color] duration-[var(--transition-fast)] ${
               filter === id
-                ? "bg-[var(--color-accent)] text-[var(--color-base)] hover:bg-[var(--color-accent-hover)]"
-                : "bg-[var(--color-surface0)] text-[var(--color-text)] hover:bg-[var(--color-surface1)]"
+                ? "bg-[var(--glass-btn-bg)] text-[var(--color-accent)] border border-[var(--glass-border)]"
+                : "bg-[var(--glass-bg)] text-[var(--color-text)] border border-transparent hover:border-[var(--glass-border)]"
             }`}
             onClick={() => setFilter(id)}
           >
@@ -74,7 +74,8 @@ export default function Notes() {
           filtered.map((item) => (
             <div
               key={item.bookmark.id}
-              className="bg-[var(--color-crust)] rounded-[var(--radius-md)] p-3 border-l-[3px] border-l-[var(--color-accent)]"
+              className="bg-[var(--glass-bg)] rounded-[12px] p-3 border-l-[3px] border-l-[var(--color-accent)] border border-[var(--glass-border)]"
+              style={{ backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)" }}
             >
               <div className="flex items-center gap-1.5 flex-wrap mb-1.5 text-[11px]">
                 <span className="text-[var(--color-accent)] font-semibold">
