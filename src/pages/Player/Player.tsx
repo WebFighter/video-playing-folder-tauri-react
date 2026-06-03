@@ -202,7 +202,7 @@ export default function Player() {
 
   return (
     <div ref={pageRef} className="flex flex-col h-full overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-2 bg-[var(--color-crust)] border-b border-[var(--color-surface0)] text-xs shrink-0">
+      <div className="relative z-10 flex items-center gap-2 px-4 py-2 bg-[var(--glass-bg-deep)] border-b border-[var(--glass-border-nav)] text-xs shrink-0" style={{ backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)" }}>
         <button
           className="text-[var(--color-accent)] text-xs hover:underline"
           onClick={() => navigate("/")}
@@ -248,13 +248,14 @@ export default function Player() {
           )}
         </div>
         <div
-          className={`relative bg-[var(--color-mantle)] border-l border-[var(--color-surface0)] flex flex-col shrink-0 overflow-hidden transition-[width] duration-[var(--transition-normal)] ${
+          className={`relative z-10 bg-[var(--glass-bg-deep)] border-l border-[var(--glass-border-nav)] flex flex-col shrink-0 overflow-hidden transition-[width] duration-[var(--transition-normal)] ${
             sidebarOpen ? "w-[260px]" : "w-9"
           }`}
+          style={{ backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)" }}
         >
           {sidebarOpen && (
             <>
-              <div className="flex border-b border-[var(--color-surface0)]">
+              <div className="flex border-b border-[var(--glass-border-nav)]">
                 <button
                   className={`flex-1 flex items-center justify-center gap-1 py-2 text-[11px] border-b-2 transition-[color,border-color] duration-[var(--transition-fast)] ${
                     sideTab === "tree"
@@ -295,7 +296,8 @@ export default function Player() {
             </>
           )}
           <button
-            className="absolute top-1/2 -left-[14px] -translate-y-1/2 w-7 h-7 bg-[var(--color-crust)] border border-[var(--color-surface0)] rounded-[var(--radius-md)] flex items-center justify-center text-[var(--color-overlay1)] z-10 transition-[color,background] duration-[var(--transition-fast)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
+            className="absolute top-1/2 -left-[14px] -translate-y-1/2 w-7 h-7 bg-[var(--glass-bg-deep)] border border-[var(--glass-border)] rounded-[var(--radius-md)] flex items-center justify-center text-[var(--color-overlay1)] z-10 transition-[color,background] duration-[var(--transition-fast)] hover:text-[var(--color-text)] hover:bg-[var(--glass-bg)]"
+            style={{ backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)" }}
             onClick={() => setSidebarOpen((prev) => !prev)}
             title={sidebarOpen ? "收起侧边栏" : "展开侧边栏"}
           >
@@ -304,10 +306,11 @@ export default function Player() {
         </div>
       </div>
       {showAddBookmark && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[1000]">
+        <div className="fixed inset-0 flex items-center justify-center z-[1000]" style={{ backgroundColor: "var(--glass-modal-overlay)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}>
           <div
             ref={modalRef}
-            className="bg-[var(--color-crust)] rounded-[var(--radius-lg)] p-5 w-[360px] max-w-[90%]"
+            className="bg-[var(--glass-modal-bg)] rounded-[16px] p-5 w-[360px] max-w-[90%] border border-[var(--glass-border)]"
+            style={{ backdropFilter: "var(--glass-blur-deep)", WebkitBackdropFilter: "var(--glass-blur-deep)" }}
           >
             <h3 className="text-base mb-3 text-[var(--color-text)]">添加书签</h3>
             <textarea
@@ -315,17 +318,17 @@ export default function Player() {
               onChange={(e) => setBookmarkNote(e.target.value)}
               placeholder="输入笔记内容..."
               rows={3}
-              className="w-full px-3 py-2 bg-[var(--color-surface0)] border border-[var(--color-surface1)] rounded-[var(--radius-md)] text-[var(--color-text)] resize-y box-border focus:outline-none focus:border-[var(--color-accent)]"
+              className="w-full px-3 py-2 bg-[var(--glass-input-bg)] border border-[var(--glass-input-border)] rounded-[10px] text-[var(--color-text)] resize-y box-border focus:outline-none focus:border-[var(--color-accent)]"
             />
             <div className="flex justify-end gap-2 mt-3">
               <button
-                className="px-4 py-1.5 rounded-[var(--radius-md)] text-[var(--color-subtext0)] hover:bg-[var(--color-surface0)]"
+                className="px-4 py-1.5 rounded-[10px] text-[var(--color-subtext0)] border border-[var(--glass-border)] hover:bg-[var(--glass-bg)]"
                 onClick={() => setShowAddBookmark(false)}
               >
                 取消
               </button>
               <button
-                className="px-4 py-1.5 rounded-[var(--radius-md)] bg-[var(--color-accent)] text-[var(--color-base)] font-semibold hover:bg-[var(--color-accent-hover)]"
+                className="px-4 py-1.5 rounded-[10px] bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-hover)] text-[var(--color-base)] font-semibold hover:opacity-90"
                 onClick={confirmAddBookmark}
               >
                 添加
