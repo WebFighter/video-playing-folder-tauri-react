@@ -47,6 +47,8 @@ export default function VideoPlayer({
   onProgressRef.current = onProgress;
   const onEndedRef = useRef(onEnded);
   onEndedRef.current = onEnded;
+  const onAddBookmarkRef = useRef(onAddBookmark);
+  onAddBookmarkRef.current = onAddBookmark;
 
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -225,6 +227,9 @@ export default function VideoPlayer({
         }
         case "toggleMute":
           toggleMute();
+          break;
+        case "addBookmark":
+          onAddBookmarkRef.current();
           break;
       }
     };
