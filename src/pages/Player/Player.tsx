@@ -188,6 +188,13 @@ export default function Player() {
               initialPosition={currentProgress?.last_position ?? 0}
               onProgress={handleProgress}
               onEnded={handleEnded}
+              onPrev={() => {
+                if (currentIdx > 0) setCurrentVideo(videos[currentIdx - 1]);
+              }}
+              onNext={() => {
+                if (currentIdx < videos.length - 1)
+                  setCurrentVideo(videos[currentIdx + 1]);
+              }}
               bookmarks={currentBookmarks.map((b) => ({
                 id: b.id,
                 time: b.time,

@@ -20,6 +20,8 @@ interface Props {
   initialPosition: number;
   onProgress: (position: number, duration: number) => void;
   onEnded: () => void;
+  onPrev: () => void;
+  onNext: () => void;
   bookmarks: { id: string; time: number }[];
   onAddBookmark: () => void;
 }
@@ -29,6 +31,8 @@ export default function VideoPlayer({
   initialPosition,
   onProgress,
   onEnded,
+  onPrev,
+  onNext,
   bookmarks,
   onAddBookmark,
 }: Props) {
@@ -65,6 +69,8 @@ export default function VideoPlayer({
         video.currentTime = initialPosition;
       }
       setDuration(video.duration);
+      // Auto-play after switching video
+      video.play().then(() => setPlaying(true)).catch(() => {});
     };
 
     const handleTimeUpdate = () => {
@@ -258,7 +264,7 @@ export default function VideoPlayer({
         <div className={styles.controlButtons}>
           <button
             onClick={() =>
-              window.dispatchEvent(new CustomEvent("video-prev"))
+              onPrev()
             }
             title="上一集 (P)"
           >
@@ -279,7 +285,7 @@ export default function VideoPlayer({
           </button>
           <button
             onClick={() =>
-              window.dispatchEvent(new CustomEvent("video-next"))
+              onNext()
             }
             title="下一集 (N)"
           >
