@@ -311,16 +311,18 @@ export default function VideoPlayer({
             <button className="!text-[12px] !text-[var(--color-green)] !px-2 !py-1">
               {playbackRate}x
             </button>
-            <div className="hidden group-hover/rate:block absolute bottom-full left-1/2 -translate-x-1/2 bg-[rgba(20,20,30,0.95)] rounded-[var(--radius-md)] p-1 mb-2 min-w-[60px]">
-              {rates.map((r) => (
-                <button
-                  key={r}
-                  className={`!block !w-full !px-3 !py-1 !text-xs !text-center ${r === playbackRate ? "!text-[var(--color-green)]" : "!text-white"}`}
-                  onClick={() => changePlaybackRate(r)}
-                >
-                  {r}x
-                </button>
-              ))}
+            <div className="hidden group-hover/rate:block absolute bottom-full left-1/2 -translate-x-1/2 pt-2 min-w-[60px]">
+              <div className="bg-[rgba(20,20,30,0.95)] rounded-[var(--radius-md)] p-1">
+                {rates.map((r) => (
+                  <button
+                    key={r}
+                    className={`!block !w-full !px-3 !py-1 !text-xs !text-center ${r === playbackRate ? "!text-[var(--color-green)]" : "!text-white"}`}
+                    onClick={() => changePlaybackRate(r)}
+                  >
+                    {r}x
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
           <button onClick={toggleMute} title="静音 (M)">
