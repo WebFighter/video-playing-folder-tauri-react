@@ -12,9 +12,11 @@
   "app": {
     "windows": [
       {
-        "title": "video-playing-folder-tauri-react",
-        "width": 800,
-        "height": 600
+        "title": "VideoHub - 视频学习管理器",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 600
       }
     ],
     "security": {
