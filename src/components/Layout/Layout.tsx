@@ -12,6 +12,60 @@ const NAV_ITEMS = [
   { path: "/notes", label: "书签笔记", icon: BookOpen },
 ];
 
+const ORBS = [
+  { color: "var(--color-lavender)", opacity: 0.2, size: 280, x: -40, y: -60, duration: 20 },
+  { color: "var(--color-mauve)", opacity: 0.18, size: 300, x: -20, y: -40, duration: 25 },
+  { color: "var(--color-green)", opacity: 0.12, size: 180, x: 80, y: 120, duration: 18 },
+  { color: "var(--color-yellow)", opacity: 0.1, size: 140, x: 100, y: -80, duration: 22 },
+  { color: "var(--color-red)", opacity: 0.08, size: 200, x: -30, y: 50, duration: 23 },
+];
+
+function BackgroundOrbs() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    const orbs = containerRef.current?.querySelectorAll("[data-orb]");
+    if (!orbs) return;
+
+    orbs.forEach((orb, i) => {
+      const config = ORBS[i];
+      gsap.to(orb, {
+        x: config.x,
+        y: config.y,
+        duration: config.duration,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+      });
+    });
+  }, { scope: containerRef });
+
+  return (
+    <div
+      ref={containerRef}
+      className="pointer-events-none absolute inset-0 overflow-hidden -z-0"
+      aria-hidden="true"
+    >
+      {ORBS.map((orb, i) => (
+        <div
+          key={i}
+          data-orb
+          className="absolute rounded-full"
+          style={{
+            width: orb.size,
+            height: orb.size,
+            background: `radial-gradient(circle, ${orb.color}, transparent 70%)`,
+            filter: "blur(40px)",
+            opacity: orb.opacity,
+            left: ["5%", "60%", "70%", "15%", "45%"][i],
+            top: ["10%", "55%", "25%", "70%", "40%"][i],
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -39,10 +93,11 @@ export default function Layout() {
 
   return (
     <div
-      className="flex flex-col h-screen overflow-hidden bg-[var(--color-base)]"
+      className="relative flex flex-col h-screen overflow-hidden bg-[var(--color-base)]"
       data-theme={theme}
     >
-      <header className="flex items-center px-4 h-12 bg-[var(--color-crust)] border-b border-[var(--color-surface0)] shrink-0 gap-4">
+      <BackgroundOrbs />
+      <header className="relative z-10 flex items-center px-4 h-12 bg-[var(--glass-bg-deep)] border-b border-[var(--glass-border-nav)] shrink-0 gap-4" style={{ backdropFilter: "var(--glass-blur-deep)", WebkitBackdropFilter: "var(--glass-blur-deep)" }}>
         <div
           className="flex items-center gap-2 cursor-pointer shrink-0"
           onClick={() => navigate("/")}
@@ -60,10 +115,10 @@ export default function Layout() {
             return (
               <button
                 key={item.label}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-md)] text-[13px] transition-[color,background] duration-[var(--transition-fast)] ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-[10px] text-[13px] transition-[color,background,box-shadow] duration-[var(--transition-fast)] ${
                   isActive
-                    ? "text-[var(--color-accent)] bg-[var(--color-surface0)]"
-                    : "text-[var(--color-overlay1)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
+                    ? "text-[var(--color-accent)] bg-[var(--glass-btn-bg)] border border-[var(--glass-border)]"
+                    : "text-[var(--color-overlay1)] hover:text-[var(--color-text)] hover:bg-[var(--glass-bg)] border border-transparent"
                 }`}
                 onClick={() => navigate(item.path)}
               >
@@ -74,14 +129,14 @@ export default function Layout() {
           })}
         </nav>
         <button
-          className="flex items-center justify-center w-9 h-9 rounded-[var(--radius-md)] text-[var(--color-overlay1)] transition-[color,background] duration-[var(--transition-fast)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
+          className="flex items-center justify-center w-9 h-9 rounded-[10px] text-[var(--color-overlay1)] transition-[color,background] duration-[var(--transition-fast)] hover:text-[var(--color-text)] hover:bg-[var(--glass-bg)] border border-transparent hover:border-[var(--glass-border)]"
           onClick={toggleTheme}
           title={`切换到${theme === "dark" ? "浅色" : "深色"}模式`}
         >
           {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>
       </header>
-      <main className="flex-1 overflow-hidden" ref={mainRef}>
+      <main className="relative z-1 flex-1 overflow-hidden" ref={mainRef}>
         <Outlet />
       </main>
     </div>
