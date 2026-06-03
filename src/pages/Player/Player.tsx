@@ -5,7 +5,6 @@ import type { VideoProgress, Bookmark, VideoTreeNode } from "../../types";
 import {
   getCourse,
   getVideoTree,
-  getVideoProgress,
   saveProgress,
   addBookmark,
   removeBookmark,
@@ -58,28 +57,23 @@ export default function Player() {
         setCourseBookmarks(bmData.map((b) => ({ videoPath: b.video_path, bookmark: b.bookmark })));
 
         const videos = flatVideos(treeData);
-        const pMap: Record<string, VideoProgress> = {};
+        setProgressMap(course.videos);
+
+        // Find last watched video from course data
         let lastWatched: string | null = null;
         let lastTime = 0;
-
-        for (const vp of videos) {
-          try {
-            const p = await getVideoProgress(courseId, vp);
-            pMap[vp] = p;
-            if (
-              p.status === "watching" &&
-              p.last_played_at &&
-              new Date(p.last_played_at).getTime() > lastTime
-            ) {
-              lastTime = new Date(p.last_played_at).getTime();
-              lastWatched = vp;
-            }
-          } catch {
-            /* video not in progress yet */
+        for (const [vp, p] of Object.entries(course.videos)) {
+          if (
+            p.status === "watching" &&
+            p.last_played_at &&
+            new Date(p.last_played_at).getTime() > lastTime
+          ) {
+            lastTime = new Date(p.last_played_at).getTime();
+            lastWatched = vp;
           }
         }
 
-        setProgressMap(pMap);
+        setProgressMap(course.videos);
         setCurrentVideo(
           lastWatched || (videos.length > 0 ? videos[0] : null)
         );
