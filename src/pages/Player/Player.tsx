@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   List,
@@ -6,6 +6,8 @@ import {
   PanelRightClose,
   PanelRightOpen,
 } from "lucide-react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import type { VideoProgress, Bookmark, VideoTreeNode } from "../../types";
 import {
   getCourse,
@@ -19,11 +21,15 @@ import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 import VideoTree from "../../components/VideoTree/VideoTree";
 import BookmarkPanel from "../../components/BookmarkPanel/BookmarkPanel";
-import styles from "./Player.module.css";
+
+gsap.registerPlugin(useGSAP);
 
 export default function Player() {
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
+  const pageRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const sidebarContentRef = useRef<HTMLDivElement>(null);
 
   const [folderPath, setFolderPath] = useState("");
   const [courseName, setCourseName] = useState("");
@@ -158,6 +164,34 @@ export default function Player() {
     );
   }, []);
 
+  // GSAP: Sidebar tab switch slide animation
+  useGSAP(
+    () => {
+      if (sidebarContentRef.current) {
+        gsap.fromTo(
+          sidebarContentRef.current,
+          { x: sideTab === "tree" ? 20 : -20, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.25, ease: "power2.out" }
+        );
+      }
+    },
+    { scope: sidebarContentRef, dependencies: [sideTab] }
+  );
+
+  // GSAP: Modal open animation
+  useGSAP(
+    () => {
+      if (modalRef.current && showAddBookmark) {
+        gsap.fromTo(
+          modalRef.current,
+          { scale: 0.9, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(1.5)" }
+        );
+      }
+    },
+    { scope: modalRef, dependencies: [showAddBookmark] }
+  );
+
   const currentVideoPath = currentVideo
     ? `${folderPath}/${currentVideo}`.replace(/\\/g, "/")
     : "";
@@ -167,27 +201,27 @@ export default function Player() {
     .map((b) => b.bookmark);
 
   return (
-    <div className={styles.page}>
-      <div className={styles.breadcrumb}>
+    <div ref={pageRef} className="flex flex-col h-full overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-2 bg-[var(--color-crust)] border-b border-[var(--color-surface0)] text-xs shrink-0">
         <button
-          className={styles.crumbLink}
+          className="text-[var(--color-accent)] text-xs hover:underline"
           onClick={() => navigate("/")}
         >
           课程库
         </button>
-        <span className={styles.crumbSep}>›</span>
-        <span className={styles.crumbCurrent}>{courseName}</span>
+        <span className="text-[var(--color-overlay0)]">›</span>
+        <span className="text-[var(--color-text)]">{courseName}</span>
         {currentVideo && (
           <>
-            <span className={styles.crumbSep}>›</span>
-            <span className={styles.crumbVideo}>
+            <span className="text-[var(--color-overlay0)]">›</span>
+            <span className="text-[var(--color-yellow)]">
               {currentVideo.split(/[/\\]/).pop()}
             </span>
           </>
         )}
       </div>
-      <div className={styles.content}>
-        <div className={styles.playerArea}>
+      <div className="flex-1 flex overflow-hidden">
+        <div className="flex-1 flex flex-col bg-black min-w-0">
           {currentVideo ? (
             <VideoPlayer
               filePath={currentVideoPath}
@@ -208,27 +242,41 @@ export default function Player() {
               onAddBookmark={handleAddBookmark}
             />
           ) : (
-            <div className={styles.noVideo}>选择一个视频开始播放</div>
+            <div className="flex items-center justify-center h-full text-[var(--color-overlay0)] text-base">
+              选择一个视频开始播放
+            </div>
           )}
         </div>
-        <div className={`${styles.sidebar} ${!sidebarOpen ? styles.sidebarCollapsed : ""}`}>
+        <div
+          className={`relative bg-[var(--color-mantle)] border-l border-[var(--color-surface0)] flex flex-col shrink-0 overflow-hidden transition-[width] duration-[var(--transition-normal)] ${
+            sidebarOpen ? "w-[260px]" : "w-9"
+          }`}
+        >
           {sidebarOpen && (
             <>
-              <div className={styles.sidebarTabs}>
+              <div className="flex border-b border-[var(--color-surface0)]">
                 <button
-                  className={`${styles.sidebarTab} ${sideTab === "tree" ? styles.sidebarTabActive : ""}`}
+                  className={`flex-1 flex items-center justify-center gap-1 py-2 text-[11px] border-b-2 transition-[color,border-color] duration-[var(--transition-fast)] ${
+                    sideTab === "tree"
+                      ? "text-[var(--color-accent)] border-b-[var(--color-accent)]"
+                      : "text-[var(--color-overlay1)] border-b-transparent hover:text-[var(--color-text)]"
+                  }`}
                   onClick={() => setSideTab("tree")}
                 >
                   <List size={14} /> 视频列表
                 </button>
                 <button
-                  className={`${styles.sidebarTab} ${sideTab === "bookmarks" ? styles.sidebarTabActive : ""}`}
+                  className={`flex-1 flex items-center justify-center gap-1 py-2 text-[11px] border-b-2 transition-[color,border-color] duration-[var(--transition-fast)] ${
+                    sideTab === "bookmarks"
+                      ? "text-[var(--color-accent)] border-b-[var(--color-accent)]"
+                      : "text-[var(--color-overlay1)] border-b-transparent hover:text-[var(--color-text)]"
+                  }`}
                   onClick={() => setSideTab("bookmarks")}
                 >
                   <BookmarkIcon size={14} /> 书签
                 </button>
               </div>
-              <div className={styles.sidebarContent}>
+              <div ref={sidebarContentRef} className="flex-1 overflow-y-auto">
                 {sideTab === "tree" ? (
                   <VideoTree
                     tree={tree}
@@ -247,7 +295,7 @@ export default function Player() {
             </>
           )}
           <button
-            className={styles.sidebarToggle}
+            className="absolute top-1/2 -left-[14px] -translate-y-1/2 w-7 h-7 bg-[var(--color-crust)] border border-[var(--color-surface0)] rounded-[var(--radius-md)] flex items-center justify-center text-[var(--color-overlay1)] z-10 transition-[color,background] duration-[var(--transition-fast)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
             onClick={() => setSidebarOpen((prev) => !prev)}
             title={sidebarOpen ? "收起侧边栏" : "展开侧边栏"}
           >
@@ -256,25 +304,28 @@ export default function Player() {
         </div>
       </div>
       {showAddBookmark && (
-        <div className={styles.modal}>
-          <div className={styles.modalContent}>
-            <h3>添加书签</h3>
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[1000]">
+          <div
+            ref={modalRef}
+            className="bg-[var(--color-crust)] rounded-[var(--radius-lg)] p-5 w-[360px] max-w-[90%]"
+          >
+            <h3 className="text-base mb-3 text-[var(--color-text)]">添加书签</h3>
             <textarea
               value={bookmarkNote}
               onChange={(e) => setBookmarkNote(e.target.value)}
               placeholder="输入笔记内容..."
               rows={3}
-              className={styles.modalInput}
+              className="w-full px-3 py-2 bg-[var(--color-surface0)] border border-[var(--color-surface1)] rounded-[var(--radius-md)] text-[var(--color-text)] resize-y box-border focus:outline-none focus:border-[var(--color-accent)]"
             />
-            <div className={styles.modalActions}>
+            <div className="flex justify-end gap-2 mt-3">
               <button
-                className={styles.modalCancel}
+                className="px-4 py-1.5 rounded-[var(--radius-md)] text-[var(--color-subtext0)] hover:bg-[var(--color-surface0)]"
                 onClick={() => setShowAddBookmark(false)}
               >
                 取消
               </button>
               <button
-                className={styles.modalConfirm}
+                className="px-4 py-1.5 rounded-[var(--radius-md)] bg-[var(--color-accent)] text-[var(--color-base)] font-semibold hover:bg-[var(--color-accent-hover)]"
                 onClick={confirmAddBookmark}
               >
                 添加

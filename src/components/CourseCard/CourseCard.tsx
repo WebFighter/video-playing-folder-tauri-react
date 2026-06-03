@@ -1,8 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Play, MoreVertical, RefreshCw, Trash2 } from "lucide-react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import type { CourseSummary } from "../../types";
-import styles from "./CourseCard.module.css";
+
+gsap.registerPlugin(useGSAP);
 
 const GRADIENTS = [
   "linear-gradient(135deg, #89b4fa, #cba6f7)",
@@ -23,6 +26,7 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const gradientIndex =
     course.name.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0) %
@@ -43,33 +47,70 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  // GSAP hover animation
+  useGSAP(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const handleEnter = () => {
+      gsap.to(card, {
+        scale: 1.03,
+        boxShadow: "var(--shadow-lg)",
+        duration: 0.2,
+        ease: "power2.out",
+      });
+    };
+    const handleLeave = () => {
+      gsap.to(card, {
+        scale: 1,
+        boxShadow: "none",
+        duration: 0.2,
+        ease: "power2.out",
+      });
+    };
+
+    card.addEventListener("mouseenter", handleEnter);
+    card.addEventListener("mouseleave", handleLeave);
+
+    return () => {
+      card.removeEventListener("mouseenter", handleEnter);
+      card.removeEventListener("mouseleave", handleLeave);
+    };
+  }, { scope: cardRef });
+
   return (
-    <div className={styles.card}>
+    <div
+      ref={cardRef}
+      className="w-60 bg-[var(--color-crust)] rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-surface0)]"
+    >
       <div
-        className={styles.cover}
+        className="h-[130px] flex items-center justify-center cursor-pointer"
         style={{ background: GRADIENTS[gradientIndex] }}
         onClick={() => navigate(`/play/${course.id}`)}
       >
-        <span className={styles.coverIcon}>📁</span>
+        <span className="text-4xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">
+          📁
+        </span>
       </div>
-      <div className={styles.body}>
-        <div className={styles.header}>
+      <div className="p-3">
+        <div className="flex items-start justify-between gap-2">
           <h3
-            className={styles.name}
+            className="text-sm font-semibold text-[var(--color-text)] cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap flex-1 hover:text-[var(--color-accent)]"
             onClick={() => navigate(`/play/${course.id}`)}
           >
             {course.name}
           </h3>
-          <div className={styles.menuWrapper} ref={menuRef}>
+          <div className="relative" ref={menuRef}>
             <button
-              className={styles.menuBtn}
+              className="text-[var(--color-overlay0)] p-0.5 rounded-[var(--radius-sm)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
               onClick={() => setMenuOpen(!menuOpen)}
             >
               <MoreVertical size={16} />
             </button>
             {menuOpen && (
-              <div className={styles.menu}>
+              <div className="absolute top-full right-0 bg-[var(--color-crust)] border border-[var(--color-surface0)] rounded-[var(--radius-md)] shadow-[var(--shadow-lg)] min-w-[140px] z-100 overflow-hidden">
                 <button
+                  className="flex items-center gap-2 w-full px-3 py-2 text-xs text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
                   onClick={() => {
                     onRescan(course.id);
                     setMenuOpen(false);
@@ -78,11 +119,11 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
                   <RefreshCw size={14} /> 重新扫描
                 </button>
                 <button
+                  className="flex items-center gap-2 w-full px-3 py-2 text-xs text-[var(--color-red)] hover:bg-[rgba(243,139,168,0.1)]"
                   onClick={() => {
                     onRemove(course.id);
                     setMenuOpen(false);
                   }}
-                  className={styles.menuDanger}
                 >
                   <Trash2 size={14} /> 删除课程
                 </button>
@@ -90,24 +131,24 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
             )}
           </div>
         </div>
-        <p className={styles.meta}>
+        <p className="text-[11px] text-[var(--color-subtext0)] mt-1">
           {course.video_count} 个视频
           {course.last_played_at &&
             ` · 上次: ${formatTimeAgo(course.last_played_at)}`}
         </p>
-        <div className={styles.progressBar}>
+        <div className="mt-2 h-[3px] bg-[var(--color-surface0)] rounded-sm overflow-hidden">
           <div
-            className={styles.progressFill}
+            className="h-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-green)] rounded-sm transition-[width] duration-[var(--transition-normal)]"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <div className={styles.progressText}>
+        <div className="flex items-center justify-between mt-1.5 text-[11px] text-[var(--color-subtext0)]">
           <span>
             {course.completed_count}/{course.video_count} 已完成
           </span>
           {progress > 0 && progress < 100 && (
             <button
-              className={styles.continueBtn}
+              className="flex items-center gap-1 text-[var(--color-yellow)] text-[11px] px-1.5 py-0.5 rounded-[var(--radius-sm)] hover:bg-[rgba(249,226,175,0.1)]"
               onClick={() => navigate(`/play/${course.id}`)}
             >
               <Play size={12} /> 继续观看

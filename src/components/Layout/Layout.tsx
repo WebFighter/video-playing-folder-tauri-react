@@ -4,7 +4,6 @@ import { BookOpen, Play, Library, Sun, Moon } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useTheme } from "../../hooks/useTheme";
-import styles from "./Layout.module.css";
 
 gsap.registerPlugin(useGSAP);
 
@@ -39,13 +38,21 @@ export default function Layout() {
   );
 
   return (
-    <div className={styles.layout} data-theme={theme}>
-      <header className={styles.header}>
-        <div className={styles.logo} onClick={() => navigate("/")}>
-          <span className={styles.logoIcon}>🎬</span>
-          <span className={styles.logoText}>周周出品</span>
+    <div
+      className="flex flex-col h-screen overflow-hidden bg-[var(--color-base)]"
+      data-theme={theme}
+    >
+      <header className="flex items-center px-4 h-12 bg-[var(--color-crust)] border-b border-[var(--color-surface0)] shrink-0 gap-4">
+        <div
+          className="flex items-center gap-2 cursor-pointer shrink-0"
+          onClick={() => navigate("/")}
+        >
+          <span className="text-xl">🎬</span>
+          <span className="text-base font-bold text-[var(--color-accent)]">
+            周周出品
+          </span>
         </div>
-        <nav className={styles.nav}>
+        <nav className="flex gap-1 flex-1">
           {navItems.map((item) => {
             const isActive =
               (item.path === "/" && location.pathname === "/") ||
@@ -53,7 +60,11 @@ export default function Layout() {
             return (
               <button
                 key={item.label}
-                className={`${styles.navItem} ${isActive ? styles.navItemActive : ""}`}
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-md)] text-[13px] transition-[color,background] duration-[var(--transition-fast)] ${
+                  isActive
+                    ? "text-[var(--color-accent)] bg-[var(--color-surface0)]"
+                    : "text-[var(--color-overlay1)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
+                }`}
                 onClick={() => navigate(item.path)}
               >
                 <item.icon size={16} />
@@ -63,14 +74,14 @@ export default function Layout() {
           })}
         </nav>
         <button
-          className={styles.themeToggle}
+          className="flex items-center justify-center w-9 h-9 rounded-[var(--radius-md)] text-[var(--color-overlay1)] transition-[color,background] duration-[var(--transition-fast)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
           onClick={toggleTheme}
           title={`切换到${theme === "dark" ? "浅色" : "深色"}模式`}
         >
           {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>
       </header>
-      <main className={styles.main} ref={mainRef}>
+      <main className="flex-1 overflow-hidden" ref={mainRef}>
         <Outlet />
       </main>
     </div>

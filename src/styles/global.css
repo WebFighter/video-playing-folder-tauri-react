@@ -1,4 +1,10 @@
+@import "tailwindcss";
 @import "./variables.css";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Fira Code", monospace;
+}
 
 * {
   margin: 0;

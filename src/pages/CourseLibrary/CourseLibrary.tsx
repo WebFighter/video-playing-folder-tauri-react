@@ -11,7 +11,8 @@ import {
 } from "../../services/tauri";
 import type { CourseSummary } from "../../types";
 import CourseCard from "../../components/CourseCard/CourseCard";
-import styles from "./CourseLibrary.module.css";
+
+gsap.registerPlugin(useGSAP);
 
 export default function CourseLibrary() {
   const [courses, setCourses] = useState<CourseSummary[]>([]);
@@ -84,12 +85,16 @@ export default function CourseLibrary() {
   };
 
   if (loading) {
-    return <div className={styles.empty}>加载中...</div>;
+    return (
+      <div className="flex items-center justify-center h-full text-[var(--color-overlay0)] text-sm">
+        加载中...
+      </div>
+    );
   }
 
   return (
-    <div className={styles.container}>
-      <div className={styles.grid} ref={gridRef}>
+    <div className="h-full overflow-y-auto p-6">
+      <div className="flex flex-wrap gap-5" ref={gridRef}>
         {courses.map((course) => (
           <div key={course.id} data-card>
             <CourseCard
@@ -99,10 +104,13 @@ export default function CourseLibrary() {
             />
           </div>
         ))}
-        <button className={styles.addCard} onClick={handleAdd}>
+        <button
+          className="w-60 min-h-[220px] bg-[var(--color-crust)] border-2 border-dashed border-[var(--color-surface0)] rounded-[var(--radius-lg)] flex flex-col items-center justify-center gap-2 text-[var(--color-overlay0)] transition-[border-color,color] duration-[var(--transition-fast)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          onClick={handleAdd}
+        >
           <Plus size={32} strokeWidth={1.5} />
           <span>添加新课程</span>
-          <span className={styles.addHint}>
+          <span className="flex items-center gap-1 text-[11px] mt-1">
             <FolderOpen size={14} /> 选择视频文件夹
           </span>
         </button>

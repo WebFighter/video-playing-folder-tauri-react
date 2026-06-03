@@ -13,7 +13,6 @@ import {
   Minimize,
   Bookmark as BookmarkIcon,
 } from "lucide-react";
-import styles from "./VideoPlayer.module.css";
 
 interface Props {
   filePath: string;
@@ -242,27 +241,27 @@ export default function VideoPlayer({
   return (
     <div
       ref={containerRef}
-      className={`${styles.container} ${!showControls ? styles.hideCursor : ""}`}
+      className={`relative flex-1 flex flex-col bg-black cursor-default overflow-hidden ${!showControls ? "cursor-none" : ""}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => playing && setShowControls(false)}
     >
       <video
         ref={videoRef}
-        className={styles.video}
+        className="w-full h-full object-contain"
         onClick={handleVideoClick}
         onDoubleClick={toggleFullscreen}
         playsInline
       />
       <div
-        className={`${styles.controls} ${showControls ? styles.controlsVisible : ""}`}
+        className={`absolute bottom-0 left-0 right-0 bg-[linear-gradient(transparent,rgba(0,0,0,0.85))] pt-5 px-4 pb-3 transition-[opacity] duration-[var(--transition-normal)] ${showControls ? "opacity-100" : "opacity-0"}`}
       >
         <div
           ref={progressRef}
-          className={styles.progressBar}
+          className="group relative w-full h-1 bg-white/20 rounded-sm cursor-pointer mb-2.5 hover:h-1.5"
           onClick={handleProgressClick}
         >
           <div
-            className={styles.progressFill}
+            className="h-full bg-[var(--color-accent)] rounded-sm transition-[width] duration-100 ease-linear"
             style={{
               width: `${duration ? (currentTime / duration) * 100 : 0}%`,
             }}
@@ -270,7 +269,7 @@ export default function VideoPlayer({
           {bookmarks.map((bm) => (
             <div
               key={bm.id}
-              className={styles.bookmarkMark}
+              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-[3px] h-3.5 bg-[var(--color-yellow)] rounded-sm cursor-pointer z-1 hover:h-[18px] hover:bg-[var(--color-peach)]"
               style={{
                 left: `${duration ? (bm.time / duration) * 100 : 0}%`,
               }}
@@ -281,11 +280,9 @@ export default function VideoPlayer({
             />
           ))}
         </div>
-        <div className={styles.controlButtons}>
+        <div className="flex items-center gap-2 text-white [&>button]:text-white [&>button]:p-1 [&>button]:rounded-[var(--radius-sm)] [&>button]:flex [&>button]:items-center [&>button]:justify-center [&>button]:transition-[background] [&>button]:duration-[var(--transition-fast)] [&>button]:hover:bg-white/15">
           <button
-            onClick={() =>
-              onPrev()
-            }
+            onClick={() => onPrev()}
             title="上一集 (P)"
           >
             <SkipBack size={18} />
@@ -295,7 +292,7 @@ export default function VideoPlayer({
           </button>
           <button
             onClick={togglePlay}
-            className={styles.playBtn}
+            className="!w-10 !h-10 hover:!bg-white/20"
             title="播放/暂停 (空格)"
           >
             {playing ? <Pause size={22} /> : <Play size={22} />}
@@ -304,21 +301,21 @@ export default function VideoPlayer({
             <FastForward size={18} />
           </button>
           <button
-            onClick={() =>
-              onNext()
-            }
+            onClick={() => onNext()}
             title="下一集 (N)"
           >
             <SkipForward size={18} />
           </button>
-          <div className={styles.separator} />
-          <div className={styles.rateSelector}>
-            <button className={styles.rateBtn}>{playbackRate}x</button>
-            <div className={styles.rateDropdown}>
+          <div className="w-px h-5 bg-white/20 mx-1" />
+          <div className="relative group/rate">
+            <button className="!text-[12px] !text-[var(--color-green)] !px-2 !py-1">
+              {playbackRate}x
+            </button>
+            <div className="hidden group-hover/rate:block absolute bottom-full left-1/2 -translate-x-1/2 bg-[rgba(20,20,30,0.95)] rounded-[var(--radius-md)] p-1 mb-2 min-w-[60px]">
               {rates.map((r) => (
                 <button
                   key={r}
-                  className={r === playbackRate ? styles.rateActive : ""}
+                  className={`!block !w-full !px-3 !py-1 !text-xs !text-center ${r === playbackRate ? "!text-[var(--color-green)]" : "!text-white"}`}
                   onClick={() => changePlaybackRate(r)}
                 >
                   {r}x
@@ -329,7 +326,7 @@ export default function VideoPlayer({
           <button onClick={toggleMute} title="静音 (M)">
             {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
           </button>
-          <span className={styles.timeDisplay}>
+          <span className="text-xs text-white/70 ml-auto font-mono tabular-nums">
             {formatTime(currentTime)} / {formatTime(duration)}
           </span>
           <button onClick={onAddBookmark} title="添加书签 (B)">

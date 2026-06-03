@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { ChevronRight, ChevronDown, Check, Circle } from "lucide-react";
 import type { VideoTreeNode, VideoProgress } from "../../types";
-import styles from "./VideoTree.module.css";
 
 interface Props {
   tree: VideoTreeNode[];
@@ -17,7 +16,7 @@ export default function VideoTree({
   onSelect,
 }: Props) {
   return (
-    <div className={styles.tree}>
+    <div className="flex flex-col gap-px">
       {tree.map((node) => (
         <TreeNode
           key={node.path}
@@ -53,13 +52,15 @@ function TreeNode({
     return (
       <div>
         <button
-          className={styles.folder}
+          className="flex items-center gap-1 w-full py-1.5 px-2 text-[11px] text-[var(--color-overlay1)] font-semibold hover:bg-[var(--color-surface0)]"
           style={{ paddingLeft: `${depth * 16 + 8}px` }}
           onClick={() => setExpanded(!expanded)}
         >
           {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-          <span className={styles.folderIcon}>📁</span>
-          <span className={styles.folderName}>{node.name}</span>
+          <span className="text-xs">📁</span>
+          <span className="overflow-hidden text-ellipsis whitespace-nowrap">
+            {node.name}
+          </span>
         </button>
         {expanded &&
           node.children.map((child) => (
@@ -82,16 +83,23 @@ function TreeNode({
 
   return (
     <button
-      className={`${styles.video} ${isCurrent ? styles.videoActive : ""}`}
-      style={{ paddingLeft: `${depth * 16 + 24}px` }}
+      className={`flex items-center gap-1.5 w-full py-[5px] px-2 pl-6 text-[11px] rounded-[var(--radius-sm)] transition-[background] duration-[var(--transition-fast)] ${
+        isCurrent
+          ? "bg-[var(--color-surface0)] border-l-[3px] border-l-[var(--color-yellow)] pl-[21px]"
+          : "text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
+      }`}
       onClick={() => onSelect(node.path)}
     >
       {isCompleted ? (
-        <Check size={12} className={styles.iconCompleted} />
+        <Check size={12} className="text-[var(--color-green)] shrink-0" />
       ) : (
-        <Circle size={12} className={styles.iconUnwatched} />
+        <Circle size={12} className="text-[var(--color-surface2)] shrink-0" />
       )}
-      <span className={isCompleted ? styles.nameCompleted : styles.name}>
+      <span
+        className={`overflow-hidden text-ellipsis whitespace-nowrap ${
+          isCompleted ? "text-[var(--color-green)]" : ""
+        }`}
+      >
         {node.name}
       </span>
     </button>

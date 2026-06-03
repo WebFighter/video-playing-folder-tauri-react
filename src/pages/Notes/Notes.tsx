@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { Play, Clock } from "lucide-react";
 import type { BookmarkWithVideo } from "../../types";
 import { getAllBookmarks } from "../../services/tauri";
-import styles from "./Notes.module.css";
 
 export default function Notes() {
   const navigate = useNavigate();
@@ -32,14 +31,22 @@ export default function Notes() {
   };
 
   if (loading) {
-    return <div className={styles.empty}>加载中...</div>;
+    return (
+      <div className="flex items-center justify-center h-full text-[var(--color-overlay0)] text-sm">
+        加载中...
+      </div>
+    );
   }
 
   return (
-    <div className={styles.page}>
-      <div className={styles.filters}>
+    <div className="h-full flex flex-col overflow-hidden">
+      <div className="flex gap-1.5 px-4 py-3 border-b border-[var(--color-surface0)] flex-wrap shrink-0">
         <button
-          className={`${styles.filterBtn} ${filter === "all" ? styles.filterActive : ""}`}
+          className={`px-3.5 py-1 rounded-2xl text-xs transition-[background,color] duration-[var(--transition-fast)] ${
+            filter === "all"
+              ? "bg-[var(--color-accent)] text-[var(--color-base)] hover:bg-[var(--color-accent-hover)]"
+              : "bg-[var(--color-surface0)] text-[var(--color-text)] hover:bg-[var(--color-surface1)]"
+          }`}
           onClick={() => setFilter("all")}
         >
           全部课程
@@ -47,38 +54,51 @@ export default function Notes() {
         {courses.map(([id, name]) => (
           <button
             key={id}
-            className={`${styles.filterBtn} ${filter === id ? styles.filterActive : ""}`}
+            className={`px-3.5 py-1 rounded-2xl text-xs transition-[background,color] duration-[var(--transition-fast)] ${
+              filter === id
+                ? "bg-[var(--color-accent)] text-[var(--color-base)] hover:bg-[var(--color-accent-hover)]"
+                : "bg-[var(--color-surface0)] text-[var(--color-text)] hover:bg-[var(--color-surface1)]"
+            }`}
             onClick={() => setFilter(id)}
           >
             {name}
           </button>
         ))}
       </div>
-      <div className={styles.list}>
+      <div className="flex-1 overflow-y-auto px-4 py-3 flex flex-col gap-2">
         {filtered.length === 0 ? (
-          <div className={styles.empty}>暂无书签笔记</div>
+          <div className="flex items-center justify-center h-full text-[var(--color-overlay0)] text-sm">
+            暂无书签笔记
+          </div>
         ) : (
           filtered.map((item) => (
-            <div key={item.bookmark.id} className={styles.card}>
-              <div className={styles.cardHeader}>
-                <span className={styles.courseName}>{item.course_name}</span>
-                <span className={styles.sep}>›</span>
-                <span className={styles.videoName}>
+            <div
+              key={item.bookmark.id}
+              className="bg-[var(--color-crust)] rounded-[var(--radius-md)] p-3 border-l-[3px] border-l-[var(--color-accent)]"
+            >
+              <div className="flex items-center gap-1.5 flex-wrap mb-1.5 text-[11px]">
+                <span className="text-[var(--color-accent)] font-semibold">
+                  {item.course_name}
+                </span>
+                <span className="text-[var(--color-overlay0)]">›</span>
+                <span className="text-[var(--color-text)]">
                   {item.video_path.split(/[/\\]/).pop()}
                 </span>
-                <span className={styles.sep}>@</span>
-                <span className={styles.time}>
+                <span className="text-[var(--color-overlay0)]">@</span>
+                <span className="flex items-center gap-[3px] text-[var(--color-yellow)]">
                   <Clock size={11} /> {formatTime(item.bookmark.time)}
                 </span>
-                <span className={styles.date}>
+                <span className="text-[var(--color-overlay0)] ml-auto text-[10px]">
                   {formatTimeAgo(item.bookmark.created_at)}
                 </span>
               </div>
               {item.bookmark.note && (
-                <p className={styles.note}>{item.bookmark.note}</p>
+                <p className="text-[13px] text-[var(--color-subtext0)] leading-relaxed mb-1.5">
+                  {item.bookmark.note}
+                </p>
               )}
               <button
-                className={styles.jumpBtn}
+                className="flex items-center gap-1 text-[11px] text-[var(--color-accent)] py-0.5 hover:underline"
                 onClick={() =>
                   handleJump(item.course_id, item.video_path, item.bookmark.time)
                 }
