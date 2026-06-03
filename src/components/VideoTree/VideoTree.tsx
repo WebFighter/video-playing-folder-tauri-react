@@ -52,7 +52,7 @@ function TreeNode({
     return (
       <div>
         <button
-          className="flex items-center gap-1 w-full py-1.5 px-2 text-[11px] text-[var(--color-overlay1)] font-semibold hover:bg-[var(--color-surface0)]"
+          className="flex items-center gap-1 w-full py-1.5 px-2 text-[11px] text-[var(--color-overlay1)] font-semibold hover:bg-[var(--glass-bg)]"
           style={{ paddingLeft: `${depth * 16 + 8}px` }}
           onClick={() => setExpanded(!expanded)}
         >
@@ -83,10 +83,10 @@ function TreeNode({
 
   return (
     <button
-      className={`flex items-center gap-1.5 w-full py-[5px] px-2 pl-6 text-[11px] rounded-[var(--radius-sm)] transition-[background] duration-[var(--transition-fast)] ${
+      className={`flex items-center gap-1.5 w-full py-[5px] px-2 pl-6 text-[11px] rounded-[8px] transition-[background,border-color] duration-[var(--transition-fast)] ${
         isCurrent
-          ? "bg-[var(--color-surface0)] border-l-[3px] border-l-[var(--color-yellow)] pl-[21px]"
-          : "text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
+          ? "bg-[var(--glass-highlight)] border border-[var(--glass-border)] pl-[21px]"
+          : "text-[var(--color-text)] hover:bg-[var(--glass-bg)]"
       }`}
       onClick={() => onSelect(node.path)}
     >

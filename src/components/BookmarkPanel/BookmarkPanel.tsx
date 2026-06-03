@@ -24,7 +24,8 @@ export default function BookmarkPanel({ bookmarks, onJump, onRemove }: Props) {
       {bookmarks.map((bm) => (
         <div
           key={bm.id}
-          className="group bg-[var(--color-surface0)] rounded-[var(--radius-md)] p-2 border-l-[3px] border-l-[var(--color-accent)]"
+          className="group bg-[var(--glass-bg)] rounded-[10px] p-2 border-l-[3px] border-l-[var(--color-accent)] border border-[var(--glass-border)]"
+          style={{ backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)" }}
         >
           <div className="flex items-center justify-between">
             <button
