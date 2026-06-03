@@ -1,6 +1,11 @@
 import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { List, Bookmark as BookmarkIcon } from "lucide-react";
+import {
+  List,
+  Bookmark as BookmarkIcon,
+  PanelRightClose,
+  PanelRightOpen,
+} from "lucide-react";
 import type { VideoProgress, Bookmark, VideoTreeNode } from "../../types";
 import {
   getCourse,
@@ -31,6 +36,7 @@ export default function Player() {
     { videoPath: string; bookmark: Bookmark }[]
   >([]);
   const [sideTab, setSideTab] = useState<"tree" | "bookmarks">("tree");
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [showAddBookmark, setShowAddBookmark] = useState(false);
   const [bookmarkNote, setBookmarkNote] = useState("");
 
@@ -205,37 +211,48 @@ export default function Player() {
             <div className={styles.noVideo}>选择一个视频开始播放</div>
           )}
         </div>
-        <div className={styles.sidebar}>
-          <div className={styles.sidebarTabs}>
-            <button
-              className={`${styles.sidebarTab} ${sideTab === "tree" ? styles.sidebarTabActive : ""}`}
-              onClick={() => setSideTab("tree")}
-            >
-              <List size={14} /> 视频列表
-            </button>
-            <button
-              className={`${styles.sidebarTab} ${sideTab === "bookmarks" ? styles.sidebarTabActive : ""}`}
-              onClick={() => setSideTab("bookmarks")}
-            >
-              <BookmarkIcon size={14} /> 书签
-            </button>
-          </div>
-          <div className={styles.sidebarContent}>
-            {sideTab === "tree" ? (
-              <VideoTree
-                tree={tree}
-                progressMap={progressMap}
-                currentVideo={currentVideo}
-                onSelect={setCurrentVideo}
-              />
-            ) : (
-              <BookmarkPanel
-                bookmarks={currentBookmarks}
-                onJump={handleJumpBookmark}
-                onRemove={handleRemoveBookmark}
-              />
-            )}
-          </div>
+        <div className={`${styles.sidebar} ${!sidebarOpen ? styles.sidebarCollapsed : ""}`}>
+          {sidebarOpen && (
+            <>
+              <div className={styles.sidebarTabs}>
+                <button
+                  className={`${styles.sidebarTab} ${sideTab === "tree" ? styles.sidebarTabActive : ""}`}
+                  onClick={() => setSideTab("tree")}
+                >
+                  <List size={14} /> 视频列表
+                </button>
+                <button
+                  className={`${styles.sidebarTab} ${sideTab === "bookmarks" ? styles.sidebarTabActive : ""}`}
+                  onClick={() => setSideTab("bookmarks")}
+                >
+                  <BookmarkIcon size={14} /> 书签
+                </button>
+              </div>
+              <div className={styles.sidebarContent}>
+                {sideTab === "tree" ? (
+                  <VideoTree
+                    tree={tree}
+                    progressMap={progressMap}
+                    currentVideo={currentVideo}
+                    onSelect={setCurrentVideo}
+                  />
+                ) : (
+                  <BookmarkPanel
+                    bookmarks={currentBookmarks}
+                    onJump={handleJumpBookmark}
+                    onRemove={handleRemoveBookmark}
+                  />
+                )}
+              </div>
+            </>
+          )}
+          <button
+            className={styles.sidebarToggle}
+            onClick={() => setSidebarOpen((prev) => !prev)}
+            title={sidebarOpen ? "收起侧边栏" : "展开侧边栏"}
+          >
+            {sidebarOpen ? <PanelRightClose size={16} /> : <PanelRightOpen size={16} />}
+          </button>
         </div>
       </div>
       {showAddBookmark && (
