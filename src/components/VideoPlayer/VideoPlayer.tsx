@@ -38,6 +38,12 @@ export default function VideoPlayer({
   const lastSaveRef = useRef(0);
   const hideTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  // Use refs for callbacks so the video effect only depends on filePath
+  const onProgressRef = useRef(onProgress);
+  onProgressRef.current = onProgress;
+  const onEndedRef = useRef(onEnded);
+  onEndedRef.current = onEnded;
+
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -68,7 +74,7 @@ export default function VideoPlayer({
       if (now - lastSaveRef.current > 2000) {
         lastSaveRef.current = now;
         if (isFinite(video.duration) && isFinite(video.currentTime)) {
-          onProgress(video.currentTime, video.duration);
+          onProgressRef.current(video.currentTime, video.duration);
         }
       }
     };
@@ -76,9 +82,9 @@ export default function VideoPlayer({
     const handleEnded = () => {
       setPlaying(false);
       if (isFinite(video.duration)) {
-        onProgress(video.duration, video.duration);
+        onProgressRef.current(video.duration, video.duration);
       }
-      onEnded();
+      onEndedRef.current();
     };
 
     video.addEventListener("loadedmetadata", handleLoaded);
@@ -90,7 +96,7 @@ export default function VideoPlayer({
       video.removeEventListener("timeupdate", handleTimeUpdate);
       video.removeEventListener("ended", handleEnded);
     };
-  }, [filePath, videoUrl, initialPosition, onProgress, onEnded]);
+  }, [filePath, videoUrl, initialPosition]);
 
   const togglePlay = useCallback(() => {
     const video = videoRef.current;
