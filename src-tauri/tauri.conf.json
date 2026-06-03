@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "VideoHub - 视频学习管理器",
+        "title": "视频学习管理器",
         "width": 1280,
         "height": 800,
         "minWidth": 960,

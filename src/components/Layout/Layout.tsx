@@ -43,7 +43,7 @@ export default function Layout() {
       <header className={styles.header}>
         <div className={styles.logo} onClick={() => navigate("/")}>
           <span className={styles.logoIcon}>🎬</span>
-          <span className={styles.logoText}>VideoHub</span>
+          <span className={styles.logoText}>周周出品</span>
         </div>
         <nav className={styles.nav}>
           {navItems.map((item) => {
