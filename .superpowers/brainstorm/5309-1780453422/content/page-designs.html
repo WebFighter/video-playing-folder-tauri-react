@@ -1,0 +1,239 @@
+<h2>三个页面的线框图设计</h2>
+<p class="subtitle">展示每个页面的核心布局和交互元素（深色主题示意）</p>
+
+<!-- 页面1: 课程库 -->
+<div class="section">
+  <h3>📄 页面 1：课程库（首页）</h3>
+  <div class="mockup">
+    <div class="mockup-header">课程库首页</div>
+    <div class="mockup-body" style="display: flex; flex-direction: column; height: 300px; font-size: 13px; background: #11111b;">
+      <!-- 顶部栏 -->
+      <div style="background: #1e1e2e; padding: 10px 16px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #313244;">
+        <span style="color: #89b4fa; font-weight: bold; font-size: 16px;">🎬 VideoHub</span>
+        <div style="flex: 1;"></div>
+        <span style="color: #585b70; font-size: 12px; cursor: pointer;">🌙 深色</span>
+        <span style="color: #585b70; font-size: 12px; cursor: pointer;">⚙️ 设置</span>
+      </div>
+      <!-- 导航 -->
+      <div style="background: #181825; padding: 6px 16px; display: flex; gap: 24px; border-bottom: 1px solid #313244;">
+        <span style="color: #89b4fa; border-bottom: 2px solid #89b4fa; padding-bottom: 6px; font-size: 13px;">课程库</span>
+        <span style="color: #585b70; padding-bottom: 6px; font-size: 13px;">正在播放</span>
+        <span style="color: #585b70; padding-bottom: 6px; font-size: 13px;">📚 书签笔记</span>
+      </div>
+      <!-- 课程卡片网格 -->
+      <div style="flex: 1; padding: 16px; overflow: auto; display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start;">
+        <!-- 卡片1 -->
+        <div style="width: 220px; background: #1e1e2e; border-radius: 10px; overflow: hidden; border: 1px solid #313244;">
+          <div style="height: 120px; background: linear-gradient(135deg, #313244, #45475a); display: flex; align-items: center; justify-content: center;">
+            <span style="font-size: 32px;">🎓</span>
+          </div>
+          <div style="padding: 12px;">
+            <div style="color: #cdd6f4; font-weight: bold; font-size: 13px; margin-bottom: 4px;">AI Agent 全栈开发</div>
+            <div style="color: #a6adc8; font-size: 11px; margin-bottom: 8px;">36 个视频 · 上次: 2小时前</div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="flex: 1; background: #313244; height: 4px; border-radius: 2px;"><div style="width: 33%; background: linear-gradient(90deg, #89b4fa, #a6e3a1); height: 100%; border-radius: 2px;"></div></div>
+              <span style="color: #a6e3a1; font-size: 11px;">12/36</span>
+            </div>
+            <div style="margin-top: 8px; color: #f9e2af; font-size: 11px;">▶ 继续观看: 03-第一个Agent.mp4</div>
+          </div>
+        </div>
+        <!-- 卡片2 -->
+        <div style="width: 220px; background: #1e1e2e; border-radius: 10px; overflow: hidden; border: 1px solid #313244;">
+          <div style="height: 120px; background: linear-gradient(135deg, #313244, #585b70); display: flex; align-items: center; justify-content: center;">
+            <span style="font-size: 32px;">⚛️</span>
+          </div>
+          <div style="padding: 12px;">
+            <div style="color: #cdd6f4; font-weight: bold; font-size: 13px; margin-bottom: 4px;">React 高级实战</div>
+            <div style="color: #a6adc8; font-size: 11px; margin-bottom: 8px;">20 个视频 · 上次: 3天前</div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="flex: 1; background: #313244; height: 4px; border-radius: 2px;"><div style="width: 25%; background: linear-gradient(90deg, #89b4fa, #a6e3a1); height: 100%; border-radius: 2px;"></div></div>
+              <span style="color: #a6e3a1; font-size: 11px;">5/20</span>
+            </div>
+            <div style="margin-top: 8px; color: #f9e2af; font-size: 11px;">▶ 继续观看: 06-Hooks深入.mp4</div>
+          </div>
+        </div>
+        <!-- 添加按钮 -->
+        <div style="width: 220px; background: #1e1e2e; border-radius: 10px; border: 2px dashed #313244; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; min-height: 210px;">
+          <span style="font-size: 32px; color: #585b70;">＋</span>
+          <span style="color: #585b70; font-size: 12px; margin-top: 8px;">添加新课程</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pros-cons" style="margin-top: 12px;">
+    <div class="pros">
+      <h4>交互要点</h4>
+      <ul>
+        <li>点击卡片 → 进入播放页（自动定位到上次看的视频）</li>
+        <li>"继续观看" 直接跳到上次进度</li>
+        <li>卡片显示进度条和完成数</li>
+        <li>支持右键菜单：重命名 / 重新扫描 / 删除</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<br/>
+
+<!-- 页面2: 播放器 -->
+<div class="section">
+  <h3>🎬 页面 2：视频播放器</h3>
+  <div class="mockup">
+    <div class="mockup-header">播放器页面</div>
+    <div class="mockup-body" style="display: flex; flex-direction: column; height: 340px; font-size: 13px; background: #11111b;">
+      <!-- 面包屑 -->
+      <div style="background: #1e1e2e; padding: 8px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #313244;">
+        <span style="color: #89b4fa; font-size: 12px; cursor: pointer;">课程库</span>
+        <span style="color: #585b70;">›</span>
+        <span style="color: #cdd6f4; font-size: 12px;">AI Agent 全栈开发</span>
+        <span style="color: #585b70;">›</span>
+        <span style="color: #f9e2af; font-size: 12px;">03-第一个Agent.mp4</span>
+        <div style="flex: 1;"></div>
+        <span style="color: #89b4fa; font-size: 11px; cursor: pointer;">🔖 添加书签</span>
+      </div>
+      <!-- 主体 -->
+      <div style="flex: 1; display: flex; overflow: hidden;">
+        <!-- 视频播放区 -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div style="flex: 1; display: flex; align-items: center; justify-content: center; color: #585b70;">
+            <span style="font-size: 48px;">🎬</span>
+          </div>
+          <!-- 播放控制栏 -->
+          <div style="background: #1e1e2e; padding: 8px 16px;">
+            <!-- 进度条 -->
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <div style="flex: 1; background: #313244; height: 4px; border-radius: 2px; position: relative;">
+                <div style="width: 35%; background: #89b4fa; height: 100%; border-radius: 2px;"></div>
+                <div style="position: absolute; left: 20%; top: -6px; width: 2px; height: 16px; background: #f9e2af;"></div>
+                <div style="position: absolute; left: 60%; top: -6px; width: 2px; height: 16px; background: #f9e2af;"></div>
+              </div>
+            </div>
+            <!-- 按钮行 -->
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: #cdd6f4; cursor: pointer;">⏮ 上集</span>
+              <span style="color: #cdd6f4; cursor: pointer;">⏪ -10s</span>
+              <span style="color: #89b4fa; font-size: 18px; cursor: pointer;">⏯</span>
+              <span style="color: #cdd6f4; cursor: pointer;">+10s ⏩</span>
+              <span style="color: #cdd6f4; cursor: pointer;">⏭ 下集</span>
+              <span style="color: #585b70;">|</span>
+              <span style="color: #a6e3a1; font-size: 11px; cursor: pointer;">1.0x</span>
+              <span style="color: #cdd6f4; cursor: pointer;">🔊</span>
+              <div style="flex: 1;"></div>
+              <span style="color: #cdd6f4; font-size: 11px;">12:35 / 35:20</span>
+              <span style="color: #cdd6f4; cursor: pointer;">⛶ 全屏</span>
+            </div>
+          </div>
+        </div>
+        <!-- 右侧面板 -->
+        <div style="width: 240px; background: #181825; border-left: 1px solid #313244; display: flex; flex-direction: column; overflow: hidden;">
+          <!-- 面板标签 -->
+          <div style="display: flex; border-bottom: 1px solid #313244;">
+            <div style="flex: 1; padding: 8px; text-align: center; color: #89b4fa; font-size: 11px; border-bottom: 2px solid #89b4fa;">📋 视频列表</div>
+            <div style="flex: 1; padding: 8px; text-align: center; color: #585b70; font-size: 11px;">🔖 书签</div>
+          </div>
+          <!-- 视频列表 -->
+          <div style="flex: 1; overflow: auto; padding: 4px;">
+            <div style="color: #585b70; font-size: 11px; padding: 4px 8px; font-weight: bold;">📁 第一章 概述</div>
+            <div style="padding: 4px 8px 4px 16px; color: #a6e3a1; font-size: 11px; display: flex; align-items: center; gap: 4px;">
+              <span>✅</span><span>01-课程介绍.mp4</span><span style="color: #585b70; margin-left: auto;">28:40</span>
+            </div>
+            <div style="padding: 4px 8px 4px 16px; color: #a6e3a1; font-size: 11px; display: flex; align-items: center; gap: 4px;">
+              <span>✅</span><span>02-环境搭建.mp4</span><span style="color: #585b70; margin-left: auto;">35:20</span>
+            </div>
+            <div style="color: #585b70; font-size: 11px; padding: 4px 8px; font-weight: bold; margin-top: 4px;">📁 第二章 Agent基础</div>
+            <div style="padding: 4px 8px 4px 16px; background: #313244; border-radius: 4px; color: #f9e2af; font-size: 11px; display: flex; align-items: center; gap: 4px; border-left: 3px solid #f9e2af;">
+              <span>▶</span><span>03-第一个Agent.mp4</span><span style="color: #585b70; margin-left: auto;">35:20</span>
+            </div>
+            <div style="padding: 4px 8px 4px 16px; color: #cdd6f4; font-size: 11px; display: flex; align-items: center; gap: 4px;">
+              <span>⬜</span><span>04-工具调用.mp4</span><span style="color: #585b70; margin-left: auto;">42:10</span>
+            </div>
+            <div style="padding: 4px 8px 4px 16px; color: #cdd6f4; font-size: 11px; display: flex; align-items: center; gap: 4px;">
+              <span>⬜</span><span>05-RAG基础.mp4</span><span style="color: #585b70; margin-left: auto;">38:55</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pros-cons" style="margin-top: 12px;">
+    <div class="pros">
+      <h4>交互要点</h4>
+      <ul>
+        <li>右侧面板可切换「视频列表」和「书签」两个 tab</li>
+        <li>进度条上显示黄色书签标记，点击可跳转</li>
+        <li>点击书签按钮 → 在当前时间点添加书签+笔记</li>
+        <li>文件夹可折叠/展开</li>
+        <li>键盘快捷键：空格暂停、左右键快退快进、N下集、P上集</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<br/>
+
+<!-- 页面3: 书签笔记 -->
+<div class="section">
+  <h3>📚 页面 3：书签笔记</h3>
+  <div class="mockup">
+    <div class="mockup-header">书签笔记页面</div>
+    <div class="mockup-body" style="display: flex; flex-direction: column; height: 280px; font-size: 13px; background: #11111b;">
+      <!-- 顶部栏 -->
+      <div style="background: #1e1e2e; padding: 10px 16px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #313244;">
+        <span style="color: #89b4fa; font-weight: bold; font-size: 16px;">🎬 VideoHub</span>
+        <div style="flex: 1;"></div>
+        <span style="color: #585b70; font-size: 12px;">🌙</span>
+      </div>
+      <!-- 导航 -->
+      <div style="background: #181825; padding: 6px 16px; display: flex; gap: 24px; border-bottom: 1px solid #313244;">
+        <span style="color: #585b70; padding-bottom: 6px; font-size: 13px;">课程库</span>
+        <span style="color: #585b70; padding-bottom: 6px; font-size: 13px;">正在播放</span>
+        <span style="color: #89b4fa; border-bottom: 2px solid #89b4fa; padding-bottom: 6px; font-size: 13px;">📚 书签笔记</span>
+      </div>
+      <!-- 筛选 -->
+      <div style="padding: 12px 16px; display: flex; gap: 8px; border-bottom: 1px solid #1e1e2e;">
+        <div style="background: #89b4fa; color: #11111b; padding: 4px 12px; border-radius: 16px; font-size: 11px;">全部课程</div>
+        <div style="background: #313244; color: #cdd6f4; padding: 4px 12px; border-radius: 16px; font-size: 11px;">AI Agent 全栈</div>
+        <div style="background: #313244; color: #cdd6f4; padding: 4px 12px; border-radius: 16px; font-size: 11px;">React 高级实战</div>
+      </div>
+      <!-- 笔记列表 -->
+      <div style="flex: 1; padding: 12px 16px; overflow: auto;">
+        <div style="background: #1e1e2e; border-radius: 8px; padding: 12px; margin-bottom: 8px; border-left: 3px solid #89b4fa;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span style="color: #89b4fa; font-size: 11px; font-weight: bold;">AI Agent 全栈开发</span>
+            <span style="color: #585b70;">›</span>
+            <span style="color: #cdd6f4; font-size: 11px;">03-第一个Agent.mp4</span>
+            <span style="color: #585b70;">@</span>
+            <span style="color: #f9e2af; font-size: 11px;">05:20</span>
+            <div style="flex: 1;"></div>
+            <span style="color: #585b70; font-size: 10px;">2天前</span>
+          </div>
+          <div style="color: #cdd6f4; font-size: 12px;">这里讲了 Agent 的核心架构，ReAct 模式的关键在于「思考-行动-观察」循环</div>
+          <div style="margin-top: 6px;"><span style="color: #89b4fa; font-size: 11px; cursor: pointer;">▶ 跳转播放 →</span></div>
+        </div>
+        <div style="background: #1e1e2e; border-radius: 8px; padding: 12px; margin-bottom: 8px; border-left: 3px solid #89b4fa;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span style="color: #89b4fa; font-size: 11px; font-weight: bold;">AI Agent 全栈开发</span>
+            <span style="color: #585b70;">›</span>
+            <span style="color: #cdd6f4; font-size: 11px;">03-第一个Agent.mp4</span>
+            <span style="color: #585b70;">@</span>
+            <span style="color: #f9e2af; font-size: 11px;">12:35</span>
+            <div style="flex: 1;"></div>
+            <span style="color: #585b70; font-size: 10px;">2天前</span>
+          </div>
+          <div style="color: #cdd6f4; font-size: 12px;">Tool Calling 的实现方式，需要对比 function calling 和 tool use 的区别</div>
+          <div style="margin-top: 6px;"><span style="color: #89b4fa; font-size: 11px; cursor: pointer;">▶ 跳转播放 →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pros-cons" style="margin-top: 12px;">
+    <div class="pros">
+      <h4>交互要点</h4>
+      <ul>
+        <li>顶部可按课程筛选书签</li>
+        <li>点击「跳转播放」→ 跳到播放页并定位到书签时间点</li>
+        <li>每条笔记显示课程名 + 视频名 + 时间点</li>
+      </ul>
+    </div>
+  </div>
+</div>
