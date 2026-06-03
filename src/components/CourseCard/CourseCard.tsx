@@ -55,7 +55,8 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
     const handleEnter = () => {
       gsap.to(card, {
         scale: 1.03,
-        boxShadow: "var(--shadow-lg)",
+        boxShadow: "0 8px 32px rgba(137, 180, 250, 0.15)",
+        borderColor: "rgba(137, 180, 250, 0.3)",
         duration: 0.2,
         ease: "power2.out",
       });
@@ -64,6 +65,7 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
       gsap.to(card, {
         scale: 1,
         boxShadow: "none",
+        borderColor: "var(--glass-border)",
         duration: 0.2,
         ease: "power2.out",
       });
@@ -81,7 +83,8 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
   return (
     <div
       ref={cardRef}
-      className="w-60 bg-[var(--color-crust)] rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-surface0)]"
+      className="w-60 bg-[var(--glass-bg)] rounded-[16px] overflow-hidden border border-[var(--glass-border)]"
+      style={{ backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)" }}
     >
       <div
         className="h-[130px] flex items-center justify-center cursor-pointer"
@@ -102,15 +105,15 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
           </h3>
           <div className="relative" ref={menuRef}>
             <button
-              className="text-[var(--color-overlay0)] p-0.5 rounded-[var(--radius-sm)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
+              className="text-[var(--color-overlay0)] p-0.5 rounded-[var(--radius-sm)] hover:text-[var(--color-text)] hover:bg-[var(--glass-bg)]"
               onClick={() => setMenuOpen(!menuOpen)}
             >
               <MoreVertical size={16} />
             </button>
             {menuOpen && (
-              <div className="absolute top-full right-0 bg-[var(--color-crust)] border border-[var(--color-surface0)] rounded-[var(--radius-md)] shadow-[var(--shadow-lg)] min-w-[140px] z-100 overflow-hidden">
+              <div className="absolute top-full right-0 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[12px] min-w-[140px] z-100 overflow-hidden" style={{ backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)" }}>
                 <button
-                  className="flex items-center gap-2 w-full px-3 py-2 text-xs text-[var(--color-text)] hover:bg-[var(--color-surface0)]"
+                  className="flex items-center gap-2 w-full px-3 py-2 text-xs text-[var(--color-text)] hover:bg-[var(--glass-highlight)]"
                   onClick={() => {
                     onRescan(course.id);
                     setMenuOpen(false);
@@ -119,7 +122,7 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
                   <RefreshCw size={14} /> 重新扫描
                 </button>
                 <button
-                  className="flex items-center gap-2 w-full px-3 py-2 text-xs text-[var(--color-red)] hover:bg-[rgba(243,139,168,0.1)]"
+                  className="flex items-center gap-2 w-full px-3 py-2 text-xs text-[var(--color-red)] hover:bg-[rgba(243,139,168,0.15)]"
                   onClick={() => {
                     onRemove(course.id);
                     setMenuOpen(false);
@@ -136,9 +139,9 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
           {course.last_played_at &&
             ` · 上次: ${formatTimeAgo(course.last_played_at)}`}
         </p>
-        <div className="mt-2 h-[3px] bg-[var(--color-surface0)] rounded-sm overflow-hidden">
+        <div className="mt-2 h-[3px] bg-[var(--glass-progress-bg)] rounded-sm overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-green)] rounded-sm transition-[width] duration-[var(--transition-normal)]"
+            className="h-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-green)] rounded-sm transition-[width] duration-[var(--transition-normal)] shadow-[0_0_8px_rgba(137,180,250,0.3)]"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -148,7 +151,7 @@ export default function CourseCard({ course, onRemove, onRescan }: Props) {
           </span>
           {progress > 0 && progress < 100 && (
             <button
-              className="flex items-center gap-1 text-[var(--color-yellow)] text-[11px] px-1.5 py-0.5 rounded-[var(--radius-sm)] hover:bg-[rgba(249,226,175,0.1)]"
+              className="flex items-center gap-1 text-[var(--color-yellow)] text-[11px] px-1.5 py-0.5 rounded-[var(--radius-sm)] hover:bg-[rgba(249,226,175,0.15)]"
               onClick={() => navigate(`/play/${course.id}`)}
             >
               <Play size={12} /> 继续观看

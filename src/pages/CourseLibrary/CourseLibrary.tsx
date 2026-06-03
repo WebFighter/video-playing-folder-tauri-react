@@ -105,7 +105,8 @@ export default function CourseLibrary() {
           </div>
         ))}
         <button
-          className="w-60 min-h-[220px] bg-[var(--color-crust)] border-2 border-dashed border-[var(--color-surface0)] rounded-[var(--radius-lg)] flex flex-col items-center justify-center gap-2 text-[var(--color-overlay0)] transition-[border-color,color] duration-[var(--transition-fast)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          className="w-60 min-h-[220px] bg-[var(--glass-bg)] border-2 border-dashed border-[var(--glass-border)] rounded-[16px] flex flex-col items-center justify-center gap-2 text-[var(--color-overlay0)] transition-[border-color,color] duration-[var(--transition-fast)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          style={{ backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)" }}
           onClick={handleAdd}
         >
           <Plus size={32} strokeWidth={1.5} />
