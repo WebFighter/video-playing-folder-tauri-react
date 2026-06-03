@@ -115,6 +115,20 @@ export default function VideoPlayer({
     }
   }, []);
 
+  // Single click = toggle play, double click = toggle fullscreen
+  const clickTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const handleVideoClick = useCallback(() => {
+    if (clickTimerRef.current) {
+      clearTimeout(clickTimerRef.current);
+      clickTimerRef.current = undefined;
+      return; // double click handled by onDoubleClick
+    }
+    clickTimerRef.current = setTimeout(() => {
+      clickTimerRef.current = undefined;
+      togglePlay();
+    }, 250);
+  }, [togglePlay]);
+
   const seek = useCallback((delta: number) => {
     const video = videoRef.current;
     if (!video) return;
@@ -230,7 +244,8 @@ export default function VideoPlayer({
       <video
         ref={videoRef}
         className={styles.video}
-        onClick={togglePlay}
+        onClick={handleVideoClick}
+        onDoubleClick={toggleFullscreen}
         playsInline
       />
       <div
