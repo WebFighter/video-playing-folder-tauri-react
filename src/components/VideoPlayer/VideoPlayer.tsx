@@ -66,7 +66,13 @@ export default function VideoPlayer({
     video.src = videoUrl;
 
     const handleLoaded = () => {
-      if (initialPosition > 0 && video.duration > 0) {
+      // Restore saved position, but never at (or within a hair of) the end:
+      // seeking there makes the video fire "ended" right after autoplay starts
+      if (
+        initialPosition > 0 &&
+        video.duration > 0 &&
+        initialPosition < video.duration - 0.5
+      ) {
         video.currentTime = initialPosition;
       }
       setDuration(video.duration);

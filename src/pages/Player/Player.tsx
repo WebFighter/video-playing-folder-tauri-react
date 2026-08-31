@@ -196,6 +196,12 @@ export default function Player() {
     ? `${folderPath}/${currentVideo}`.replace(/\\/g, "/")
     : "";
   const currentProgress = currentVideo ? progressMap[currentVideo] : null;
+  // Completed videos restart from the beginning — resuming at the saved
+  // end position would fire "ended" immediately and skip to the next video
+  const initialPosition =
+    currentProgress?.status === "completed"
+      ? 0
+      : (currentProgress?.last_position ?? 0);
   const currentBookmarks = courseBookmarks
     .filter((b) => b.videoPath === currentVideo)
     .map((b) => b.bookmark);
@@ -225,7 +231,7 @@ export default function Player() {
           {currentVideo ? (
             <VideoPlayer
               filePath={currentVideoPath}
-              initialPosition={currentProgress?.last_position ?? 0}
+              initialPosition={initialPosition}
               onProgress={handleProgress}
               onEnded={handleEnded}
               onPrev={() => {
